@@ -1,7 +1,7 @@
 # 일단 전부 무시
 *
 
-# 하위 폴더 탐색 허용 (단, 가상환경·체크포인트 폴더는 제외)
+# 하위 폴더 탐색 허용 (단, 가상환경·체크포인트·다운로드 데이터셋 폴더는 제외)
 !**/
 **/bin/
 **/lib/
@@ -9,10 +9,15 @@
 **/include/
 **/share/
 **/.ipynb_checkpoints/
+**/torchvision.datasets/
+**/Kaggle/
+**/Dataset Cuaca/
+**/data/    
 
 # Git에 올릴 파일만 허용
 !.gitignore
-!**/*.md
+!**/CURRICULUM.md
+!**/README.md
 !**/*.ipynb
 !**/*.png
 !**/*.jpg

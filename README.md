@@ -36,8 +36,8 @@
 | 강 | 단원명                                                                                                        | 핵심 키워드                                                                                    | 상태 |
 | :-: | :------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------- | :--: |
 | 5 | [1.모델 예측하기](<2.딥러닝%20활용/1.모델%20예측하기/1.모델%20예측하기.ipynb>)                                | `timm.create_model(..., pretrained=True)`, `eval()`, `no_grad()`, `클래스명.txt`, `list_models()` | 완료 |
-| 6 | `2.이미지 분류와 ONNX 배포/6.Dataset과 DataLoader/6.Dataset과 DataLoader.ipynb`                             | 커스텀 `Dataset`, `DataLoader` 배치·셔플                                                  | 예정 |
-| 7 | `2.이미지 분류와 ONNX 배포/7.첫 번째 모델 만들고 학습하기/7.첫 번째 모델 만들고 학습하기.ipynb`             | `nn.Module`, `forward(self, x)`, `CrossEntropyLoss`, `Adam`                            | 예정 |
+| 6 | [2.데이터 수집과 DataLoader](<2.딥러닝%20활용/2.데이터%20수집과%20DataLoader/2.데이터%20수집과%20DataLoader.ipynb>) | 데이터 수집 3가지, `MNIST` · `ImageFolder`, `DataLoader` 배치·셔플, `dataloaders` 딕셔너리    | 완료 |
+| 7 | [3.전이학습하기](2.딥러닝%20활용/3.전이학습하기/3.전이학습하기.ipynb) | CPU vs GPU(`DEVICE`), `timm` 전이학습, `CrossEntropyLoss`, `AdamW`, 학습 루프 5줄, `torch.save` | 완료 |
 | 8 | `2.이미지 분류와 ONNX 배포/8.학습 결과 확인과 모델 저장/8.학습 결과 확인과 모델 저장.ipynb`                 | `torchmetrics`(Accuracy·F1·ConfusionMatrix), `pandas` 비교표, `state_dict`             | 예정 |
 | 9 | `2.이미지 분류와 ONNX 배포/9.timm으로 전이학습하기/9.timm으로 전이학습하기.ipynb`                           | `timm.create_model`, Freeze, Fine-tuning                                                     | 예정 |
 | 10 | `2.이미지 분류와 ONNX 배포/10.PyTorch와 timm 모델을 ONNX로 변환/10.PyTorch와 timm 모델을 ONNX로 변환.ipynb` | `torch.onnx.export`, 동적 배치, `onnx.checker`                                             | 예정 |
@@ -49,8 +49,8 @@
 | :-: | :------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------- | :--: |
 | 12 | `3.객체 탐지와 세그멘테이션/12.탐지와 세그멘테이션 이해하기/12.탐지와 세그멘테이션 이해하기.ipynb`                 | 분류 vs 탐지 vs 세그멘테이션, BBox, IoU          | 예정 |
 | 13 | `3.객체 탐지와 세그멘테이션/13.Roboflow로 데이터셋 구축하기/13.Roboflow로 데이터셋 구축하기.ipynb`                 | Roboflow 라벨링, 증강, YOLO 포맷(`data.yaml`)  | 예정 |
-| 14 | `3.객체 탐지와 세그멘테이션/14.YOLO로 객체 탐지 맛보기/14.YOLO로 객체 탐지 맛보기.ipynb`                           | 경량 YOLO CPU 탐지 체험, Confidence 임계값       | 예정 |
-| 15 | `3.객체 탐지와 세그멘테이션/15.세그멘테이션 맛보기와 YOLO ONNX 연결/15.세그멘테이션 맛보기와 YOLO ONNX 연결.ipynb` | YOLO 세그멘테이션 마스크, YOLO → ONNX 배포 연결 | 예정 |
+| 14 | `3.객체 탐지와 세그멘테이션/14.YOLO로 객체 탐지 맛보기/14.YOLO로 객체 탐지 맛보기.ipynb`                           | `LibreYOLO` (MIT) CPU 탐지 체험, Confidence 임계값 | 예정 |
+| 15 | `3.객체 탐지와 세그멘테이션/15.세그멘테이션 맛보기와 YOLO ONNX 연결/15.세그멘테이션 맛보기와 YOLO ONNX 연결.ipynb` | 세그멘테이션 맛보기, `LibreYOLO` → ONNX 배포 연결 | 예정 |
 
 ---
 
@@ -72,6 +72,12 @@ source .venv/bin/activate
 # 2. CPU 전용 PyTorch 및 비전·ONNX 핵심 패키지 설치
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 pip install timm torchmetrics pandas numpy pillow matplotlib onnx onnxscript onnxruntime jupyter ipykernel
+```
+
+3대단원(14~15강) `LibreYOLO` (MIT 라이선스) 실습 시에는 아래 패키지를 추가로 설치합니다.
+
+```bash
+pip install libreyolo
 ```
 
 

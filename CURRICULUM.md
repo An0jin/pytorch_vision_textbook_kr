@@ -49,8 +49,8 @@
 | 강 | 단원명 및 예정 경로 | 핵심 학습 내용 | 일상 비유 & 실습 포인트 | 상태 |
 | :---: | :--- | :--- | :--- | :---: |
 | 5 | [1.모델 예측하기](2.딥러닝%20활용/1.모델%20예측하기/1.모델%20예측하기.ipynb) | `timm.create_model(..., pretrained=True)`, `np.expand_dims()`, `eval()`, `no_grad()`, `클래스명.txt`, `timm` 핵심 모델 정리 & `list_models()` | **이미 똑똑한 모델 먼저 써보기**: 학습 없이 `강아지.png` → `"골든 리트리버"` 예측 체험 후 전이학습 필요성 확인 | 완료 |
-| 6 | `2.이미지 분류와 ONNX 배포/6.Dataset과 DataLoader/6.Dataset과 DataLoader.ipynb` | 커스텀 `Dataset` 클래스, 폴더 구조 이미지 로딩, `DataLoader` 배치(`batch_size`)·셔플 | **급식 배식대**: 사진 수천 장을 한 번에 올리지 않고 32장씩 묶어 섞어서 공급하기 | 예정 |
-| 7 | `2.이미지 분류와 ONNX 배포/7.첫 번째 모델 만들고 학습하기/7.첫 번째 모델 만들고 학습하기.ipynb` | `class ...(nn.Module)` + `forward(self, x)` 명시적 모델 작성, `CrossEntropyLoss`, `Adam`, 기본 학습 루프 | **채점과 오답 수정**: `nn.Sequential` 없이 한 줄씩 연결해 CPU 경량 분류기 학습 | 예정 |
+| 6 | [2.데이터 수집과 DataLoader](2.딥러닝%20활용/2.데이터%20수집과%20DataLoader/2.데이터%20수집과%20DataLoader.ipynb) | 이미지 데이터 수집 3가지(내장·Kaggle/Roboflow·직접 수집), `train/valid` 8:2 규칙, `MNIST` · `ImageFolder`, `DataLoader` 배치·`shuffle`, `dataloaders` 딕셔너리 | **데이터 수집부터 배치 공급까지**: 손글씨 60,000장으로 `dataloaders = {'train': ..., 'val': ...}` 실전 패턴 완성 | 완료 |
+| 7 | [3.전이학습하기](2.딥러닝%20활용/3.전이학습하기/3.전이학습하기.ipynb) | CPU vs GPU(`DEVICE`), `timm.create_model(..., num_classes=10)`, `CrossEntropyLoss`, `AdamW`, 학습 루프 핵심 5줄, `torch.save(state_dict)` | **이미 잘 보는 눈 빌려 학습하기**: 1~6단계로 쪼개서 손글씨 10종 전이학습 루프와 모델 저장(`.pt`)까지 완주 | 완료 |
 | 8 | `2.이미지 분류와 ONNX 배포/8.학습 결과 확인과 모델 저장/8.학습 결과 확인과 모델 저장.ipynb` | Train/Val 분리, `torchmetrics`(Accuracy·Precision·Recall·F1·ConfusionMatrix), `pandas.DataFrame` 성능 비교표, `state_dict` 저장·불러오기 | **모의고사 성적표**: `torchmetrics` 로 성능을 수치화하고 `pandas` 표로 깔끔하게 정리 | 예정 |
 | 9 | `2.이미지 분류와 ONNX 배포/9.timm으로 전이학습하기/9.timm으로 전이학습하기.ipynb` | `timm.list_models`, `timm.create_model(..., pretrained=True, num_classes=...)`, Freeze vs Fine-tuning | **이미 잘 보는 눈 빌려 쓰기**: `mobilenetv3_small_100` 등 경량 모델로 소규모 이미지 빠르게 학습 | 예정 |
 | 10 | `2.이미지 분류와 ONNX 배포/10.PyTorch와 timm 모델을 ONNX로 변환/10.PyTorch와 timm 모델을 ONNX로 변환.ipynb` | ONNX 포맷 개념, `torch.onnx.export`, 동적 배치 축, `onnx.checker` 모델 구조 검증 | **만국 공통 설계도(PDF)**: 학습한 `timm` 모델을 PyTorch 밖에서도 열리는 `.onnx` 파일로 변환 | 예정 |
@@ -66,8 +66,8 @@
 | :---: | :--- | :--- | :--- | :---: |
 | 12 | `3.객체 탐지와 세그멘테이션/12.탐지와 세그멘테이션 이해하기/12.탐지와 세그멘테이션 이해하기.ipynb` | 분류 vs 객체 탐지(바운딩 박스) vs 세그멘테이션(픽셀 마스크) 차이, 신뢰도(Confidence)·IoU 직관 이해 | **사진 설명 3단계**: "고양이다" → "고양이가 여기 있다(네모)" → "고양이 모양대로 오려내기" | 예정 |
 | 13 | `3.객체 탐지와 세그멘테이션/13.Roboflow로 데이터셋 구축하기/13.Roboflow로 데이터셋 구축하기.ipynb` | 이미지 수집, 바운딩 박스·폴리곤 라벨링, 데이터 증강·버전 관리, YOLO 포맷(`data.yaml`) 구조 이해 | **라벨링 작업실**: 실전 비전 프로젝트에서 데이터셋을 만들고 관리하는 표준 흐름 | 예정 |
-| 14 | `3.객체 탐지와 세그멘테이션/14.YOLO로 객체 탐지 맛보기/14.YOLO로 객체 탐지 맛보기.ipynb` | 경량 사전학습 YOLO 모델 CPU 추론 체험, 탐지 박스·라벨·점수 시각화, 신뢰도 임계값 조절 | **한 번 보고 다 찾기**: CPU에서 샘플 이미지 속 여러 물체를 몇 줄 코드로 찾아내기 | 예정 |
-| 15 | `3.객체 탐지와 세그멘테이션/15.세그멘테이션 맛보기와 YOLO ONNX 연결/15.세그멘테이션 맛보기와 YOLO ONNX 연결.ipynb` | 경량 YOLO 세그멘테이션 마스크 추출·배경 분리 체험, YOLO → ONNX 내보내기 및 2대단원 배포 파이프라인과 연결 | **전체 비전 지도 완성**: 분류(`timm`)부터 탐지·분할(YOLO)까지 결국 ONNX로 배포하는 흐름 정리 | 예정 |
+| 14 | `3.객체 탐지와 세그멘테이션/14.YOLO로 객체 탐지 맛보기/14.YOLO로 객체 탐지 맛보기.ipynb` | `LibreYOLO` (MIT 라이선스) 경량 모델 CPU 추론 체험, 탐지 박스·라벨·점수 시각화, 신뢰도 임계값 조절 | **한 번 보고 다 찾기**: CPU에서 샘플 이미지 속 여러 물체를 몇 줄 코드로 찾아내기 | 예정 |
+| 15 | `3.객체 탐지와 세그멘테이션/15.세그멘테이션 맛보기와 YOLO ONNX 연결/15.세그멘테이션 맛보기와 YOLO ONNX 연결.ipynb` | 세그멘테이션 마스크 추출·배경 분리 체험, `LibreYOLO` → ONNX 내보내기 및 2대단원 배포 파이프라인과 연결 | **전체 비전 지도 완성**: 분류(`timm`)부터 탐지·분할(`LibreYOLO`)까지 결국 ONNX로 배포하는 흐름 정리 | 예정 |
 
 ---
 
