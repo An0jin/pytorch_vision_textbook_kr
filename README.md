@@ -24,32 +24,32 @@
 
 ### 1. 파이썬과 PyTorch 기초 (4강)
 
-| 강 | 단원명 | 핵심 키워드 | 상태 |
-| :---: | :--- | :--- | :---: |
-| 1 | [1. OOP&모듈](1.이미지%20기초/1.%20OOP&모듈/1.%20OOP&모듈.ipynb) | `import` 5가지, `class`, `__init__`, `super()`, 다형성, `ABC` | 완료 |
-| 2 | [2. 텐서](1.이미지%20기초/2.%20텐서/2.텐서.ipynb) | `torch.Tensor`, `ones`/`zeros`/`rand`, 채널(RGB), `shape`/`ndim`/`dtype` | 완료 |
-| 3 | [3. 이미지와 NumPy](1.이미지%20기초/3.%20이미지와%20NumPy/3.이미지와%20NumPy.ipynb) | Pillow, `np.array`, 채널 위치 에러 체험, `Img⇄NumPy⇄Torch` (`arr.transpose` · `Image.fromarray`) | 완료 |
-| 4 | [4. 데이터 증강](1.이미지%20기초/4.%20데이터%20증강/4.데이터%20증강.ipynb) | `torchvision.transforms`, 좌우/상하 반전·회전·색감·크롭, `Compose` | 완료 |
+| 강 | 단원명                                                                               | 핵심 키워드                                                                                                 | 상태 |
+| :-: | :----------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------- | :--: |
+| 1 | [1. OOP&amp;모듈](<1.이미지%20기초/1.%20OOP&모듈/1.%20OOP&모듈.ipynb>)                | `import` 5가지, `class`, `__init__`, `super()`, 다형성, `ABC`                                     | 완료 |
+| 2 | [2. 텐서](<1.이미지%20기초/2.%20텐서/2.텐서.ipynb>)                                   | `torch.Tensor`, `ones`/`zeros`/`rand`, 채널(RGB), `shape`/`ndim`/`dtype`                      | 완료 |
+| 3 | [3. 이미지와 NumPy](<1.이미지%20기초/3.%20이미지와%20NumPy/3.이미지와%20NumPy.ipynb>) | Pillow, `np.array`, 채널 위치 에러 체험, `Img⇄NumPy⇄Torch` (`arr.transpose` · `Image.fromarray`) | 완료 |
+| 4 | [4. 데이터 증강](<1.이미지%20기초/4.%20데이터%20증강/4.데이터%20증강.ipynb>)          | `torchvision.transforms`, 좌우/상하 반전·회전·색감·크롭, `Compose`                                   | 완료 |
 
 ### 2. 이미지 분류 모델 학습과 ONNX 배포 (7강)
 
-| 강 | 단원명 | 핵심 키워드 | 상태 |
-| :---: | :--- | :--- | :---: |
-| 5 | `2.이미지 분류와 ONNX 배포/5.사전학습 모델로 이미지 예측하기/5.사전학습 모델로 이미지 예측하기.ipynb` | `timm.create_model(..., pretrained=True)`, `eval()`, `no_grad()`, `softmax` Top-5 예측 | 예정 |
-| 6 | `2.이미지 분류와 ONNX 배포/6.Dataset과 DataLoader/6.Dataset과 DataLoader.ipynb` | 커스텀 `Dataset`, `DataLoader` 배치·셔플 | 예정 |
-| 7 | `2.이미지 분류와 ONNX 배포/7.첫 번째 모델 만들고 학습하기/7.첫 번째 모델 만들고 학습하기.ipynb` | `nn.Module`, `forward(self, x)`, `CrossEntropyLoss`, `Adam` | 예정 |
-| 8 | `2.이미지 분류와 ONNX 배포/8.학습 결과 확인과 모델 저장/8.학습 결과 확인과 모델 저장.ipynb` | `torchmetrics`(Accuracy·F1·ConfusionMatrix), `pandas` 비교표, `state_dict` | 예정 |
-| 9 | `2.이미지 분류와 ONNX 배포/9.timm으로 전이학습하기/9.timm으로 전이학습하기.ipynb` | `timm.create_model`, Freeze, Fine-tuning | 예정 |
-| 10 | `2.이미지 분류와 ONNX 배포/10.PyTorch와 timm 모델을 ONNX로 변환/10.PyTorch와 timm 모델을 ONNX로 변환.ipynb` | `torch.onnx.export`, 동적 배치, `onnx.checker` | 예정 |
-| 11 | `2.이미지 분류와 ONNX 배포/11.ONNX Runtime CPU 추론과 배포/11.ONNX Runtime CPU 추론과 배포.ipynb` | `onnxruntime`, NumPy 추론, 속도 비교, 폴더 분류기 | 예정 |
+| 강 | 단원명                                                                                                        | 핵심 키워드                                                                                    | 상태 |
+| :-: | :------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------- | :--: |
+| 5 | [1.모델 예측하기](<2.딥러닝%20활용/1.모델%20예측하기/1.모델%20예측하기.ipynb>)                                | `timm.create_model(..., pretrained=True)`, `eval()`, `no_grad()`, `클래스명.txt`, `list_models()` | 완료 |
+| 6 | `2.이미지 분류와 ONNX 배포/6.Dataset과 DataLoader/6.Dataset과 DataLoader.ipynb`                             | 커스텀 `Dataset`, `DataLoader` 배치·셔플                                                  | 예정 |
+| 7 | `2.이미지 분류와 ONNX 배포/7.첫 번째 모델 만들고 학습하기/7.첫 번째 모델 만들고 학습하기.ipynb`             | `nn.Module`, `forward(self, x)`, `CrossEntropyLoss`, `Adam`                            | 예정 |
+| 8 | `2.이미지 분류와 ONNX 배포/8.학습 결과 확인과 모델 저장/8.학습 결과 확인과 모델 저장.ipynb`                 | `torchmetrics`(Accuracy·F1·ConfusionMatrix), `pandas` 비교표, `state_dict`             | 예정 |
+| 9 | `2.이미지 분류와 ONNX 배포/9.timm으로 전이학습하기/9.timm으로 전이학습하기.ipynb`                           | `timm.create_model`, Freeze, Fine-tuning                                                     | 예정 |
+| 10 | `2.이미지 분류와 ONNX 배포/10.PyTorch와 timm 모델을 ONNX로 변환/10.PyTorch와 timm 모델을 ONNX로 변환.ipynb` | `torch.onnx.export`, 동적 배치, `onnx.checker`                                             | 예정 |
+| 11 | `2.이미지 분류와 ONNX 배포/11.ONNX Runtime CPU 추론과 배포/11.ONNX Runtime CPU 추론과 배포.ipynb`           | `onnxruntime`, NumPy 추론, 속도 비교, 폴더 분류기                                            | 예정 |
 
 ### 3. 객체 탐지와 세그멘테이션 (4강)
 
-| 강 | 단원명 | 핵심 키워드 | 상태 |
-| :---: | :--- | :--- | :---: |
-| 12 | `3.객체 탐지와 세그멘테이션/12.탐지와 세그멘테이션 이해하기/12.탐지와 세그멘테이션 이해하기.ipynb` | 분류 vs 탐지 vs 세그멘테이션, BBox, IoU | 예정 |
-| 13 | `3.객체 탐지와 세그멘테이션/13.Roboflow로 데이터셋 구축하기/13.Roboflow로 데이터셋 구축하기.ipynb` | Roboflow 라벨링, 증강, YOLO 포맷(`data.yaml`) | 예정 |
-| 14 | `3.객체 탐지와 세그멘테이션/14.YOLO로 객체 탐지 맛보기/14.YOLO로 객체 탐지 맛보기.ipynb` | 경량 YOLO CPU 탐지 체험, Confidence 임계값 | 예정 |
+| 강 | 단원명                                                                                                               | 핵심 키워드                                      | 상태 |
+| :-: | :------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------- | :--: |
+| 12 | `3.객체 탐지와 세그멘테이션/12.탐지와 세그멘테이션 이해하기/12.탐지와 세그멘테이션 이해하기.ipynb`                 | 분류 vs 탐지 vs 세그멘테이션, BBox, IoU          | 예정 |
+| 13 | `3.객체 탐지와 세그멘테이션/13.Roboflow로 데이터셋 구축하기/13.Roboflow로 데이터셋 구축하기.ipynb`                 | Roboflow 라벨링, 증강, YOLO 포맷(`data.yaml`)  | 예정 |
+| 14 | `3.객체 탐지와 세그멘테이션/14.YOLO로 객체 탐지 맛보기/14.YOLO로 객체 탐지 맛보기.ipynb`                           | 경량 YOLO CPU 탐지 체험, Confidence 임계값       | 예정 |
 | 15 | `3.객체 탐지와 세그멘테이션/15.세그멘테이션 맛보기와 YOLO ONNX 연결/15.세그멘테이션 맛보기와 YOLO ONNX 연결.ipynb` | YOLO 세그멘테이션 마스크, YOLO → ONNX 배포 연결 | 예정 |
 
 ---
@@ -74,11 +74,6 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 pip install timm torchmetrics pandas numpy pillow matplotlib onnx onnxscript onnxruntime jupyter ipykernel
 ```
 
-3대단원(15~16강) YOLO 실습 시에는 아래 패키지를 추가로 설치합니다.
-
-```bash
-pip install ultralytics
-```
 
 ### 2) 선택 과정 (부록): `intel/pytorch` Docker 환경
 

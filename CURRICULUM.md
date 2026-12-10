@@ -48,7 +48,7 @@
 
 | 강 | 단원명 및 예정 경로 | 핵심 학습 내용 | 일상 비유 & 실습 포인트 | 상태 |
 | :---: | :--- | :--- | :--- | :---: |
-| 5 | `2.이미지 분류와 ONNX 배포/5.사전학습 모델로 이미지 예측하기/5.사전학습 모델로 이미지 예측하기.ipynb` | `timm.create_model(..., pretrained=True)`, `unsqueeze(0)`, `eval()`, `no_grad()`, `softmax` Top-5 예측 | **이미 똑똑한 모델 먼저 써보기**: 학습 없이 1초 만에 사진 분류를 체험하고 전이학습 필요성 확인 | 예정 |
+| 5 | [1.모델 예측하기](2.딥러닝%20활용/1.모델%20예측하기/1.모델%20예측하기.ipynb) | `timm.create_model(..., pretrained=True)`, `np.expand_dims()`, `eval()`, `no_grad()`, `클래스명.txt`, `timm` 핵심 모델 정리 & `list_models()` | **이미 똑똑한 모델 먼저 써보기**: 학습 없이 `강아지.png` → `"골든 리트리버"` 예측 체험 후 전이학습 필요성 확인 | 완료 |
 | 6 | `2.이미지 분류와 ONNX 배포/6.Dataset과 DataLoader/6.Dataset과 DataLoader.ipynb` | 커스텀 `Dataset` 클래스, 폴더 구조 이미지 로딩, `DataLoader` 배치(`batch_size`)·셔플 | **급식 배식대**: 사진 수천 장을 한 번에 올리지 않고 32장씩 묶어 섞어서 공급하기 | 예정 |
 | 7 | `2.이미지 분류와 ONNX 배포/7.첫 번째 모델 만들고 학습하기/7.첫 번째 모델 만들고 학습하기.ipynb` | `class ...(nn.Module)` + `forward(self, x)` 명시적 모델 작성, `CrossEntropyLoss`, `Adam`, 기본 학습 루프 | **채점과 오답 수정**: `nn.Sequential` 없이 한 줄씩 연결해 CPU 경량 분류기 학습 | 예정 |
 | 8 | `2.이미지 분류와 ONNX 배포/8.학습 결과 확인과 모델 저장/8.학습 결과 확인과 모델 저장.ipynb` | Train/Val 분리, `torchmetrics`(Accuracy·Precision·Recall·F1·ConfusionMatrix), `pandas.DataFrame` 성능 비교표, `state_dict` 저장·불러오기 | **모의고사 성적표**: `torchmetrics` 로 성능을 수치화하고 `pandas` 표로 깔끔하게 정리 | 예정 |
