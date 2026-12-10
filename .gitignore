@@ -1,0 +1,43 @@
+# Python virtual environment (repo root venv)
+bin/
+include/
+lib/
+lib64/
+share/
+pyvenv.cfg
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# Model weights & exported artifacts (large binary files)
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.onnx.data
+*.bin
+*.safetensors
+
+# Downloaded datasets & temporary outputs
+data/
+datasets/
+outputs/
+runs/
+*.tar.gz
+*.zip
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
