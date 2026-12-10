@@ -1,43 +1,18 @@
-# Python virtual environment (repo root venv)
-bin/
-include/
-lib/
-lib64/
-share/
-pyvenv.cfg
-.venv/
-venv/
+# 일단 전부 무시
+*
 
-# Python caches
-__pycache__/
-*.py[cod]
-*$py.class
-*.egg-info/
-.pytest_cache/
+# 하위 폴더 탐색 허용 (단, 가상환경·체크포인트 폴더는 제외)
+!**/
+**/bin/
+**/lib/
+**/lib64/
+**/include/
+**/share/
+**/.ipynb_checkpoints/
 
-# Jupyter Notebook checkpoints
-.ipynb_checkpoints/
-*/.ipynb_checkpoints/*
-
-# Model weights & exported artifacts (large binary files)
-*.pt
-*.pth
-*.ckpt
-*.onnx
-*.onnx.data
-*.bin
-*.safetensors
-
-# Downloaded datasets & temporary outputs
-data/
-datasets/
-outputs/
-runs/
-*.tar.gz
-*.zip
-
-# OS & editor files
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
+# Git에 올릴 파일만 허용
+!.gitignore
+!**/*.md
+!**/*.ipynb
+!**/*.png
+!**/*.jpg
