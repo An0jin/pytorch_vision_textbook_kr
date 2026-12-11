@@ -38,7 +38,7 @@
 | 5 | [1.모델 예측하기](<2.딥러닝%20활용/1.모델%20예측하기/1.모델%20예측하기.ipynb>)                                | `timm.create_model(..., pretrained=True)`, `eval()`, `no_grad()`, `클래스명.txt`, `list_models()` | 완료 |
 | 6 | [2.데이터 수집과 DataLoader](<2.딥러닝%20활용/2.데이터%20수집과%20DataLoader/2.데이터%20수집과%20DataLoader.ipynb>) | 데이터 수집 3가지, `MNIST` · `ImageFolder`, `DataLoader` 배치·셔플, `dataloaders` 딕셔너리    | 완료 |
 | 7 | [3.전이학습하기](2.딥러닝%20활용/3.전이학습하기/3.전이학습하기.ipynb) | CPU vs GPU(`DEVICE`), `timm` 전이학습, `CrossEntropyLoss`, `AdamW`, 학습 루프 5줄, `torch.save` | 완료 |
-| 8 | `2.이미지 분류와 ONNX 배포/8.학습 결과 확인과 모델 저장/8.학습 결과 확인과 모델 저장.ipynb`                 | `torchmetrics`(Accuracy·F1·ConfusionMatrix), `pandas` 비교표, `state_dict`             | 예정 |
+| 8 | [4.모델 평가하기](2.딥러닝%20활용/4.모델%20평가하기/4.모델%20평가하기.ipynb) | `train`/`val` 평가, `torchmetrics`(Accuracy·Precision·Recall·ConfusionMatrix), `pandas` 표, `matplotlib` | 완료 |
 | 9 | `2.이미지 분류와 ONNX 배포/9.timm으로 전이학습하기/9.timm으로 전이학습하기.ipynb`                           | `timm.create_model`, Freeze, Fine-tuning                                                     | 예정 |
 | 10 | `2.이미지 분류와 ONNX 배포/10.PyTorch와 timm 모델을 ONNX로 변환/10.PyTorch와 timm 모델을 ONNX로 변환.ipynb` | `torch.onnx.export`, 동적 배치, `onnx.checker`                                             | 예정 |
 | 11 | `2.이미지 분류와 ONNX 배포/11.ONNX Runtime CPU 추론과 배포/11.ONNX Runtime CPU 추론과 배포.ipynb`           | `onnxruntime`, NumPy 추론, 속도 비교, 폴더 분류기                                            | 예정 |
