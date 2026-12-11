@@ -52,9 +52,9 @@
 | 6 | [2.데이터 수집과 DataLoader](2.딥러닝%20활용/2.데이터%20수집과%20DataLoader/2.데이터%20수집과%20DataLoader.ipynb) | 이미지 데이터 수집 3가지(내장·Kaggle/Roboflow·직접 수집), `train/valid` 8:2 규칙, `MNIST` · `ImageFolder`, `DataLoader` 배치·`shuffle`, `dataloaders` 딕셔너리 | **데이터 수집부터 배치 공급까지**: 손글씨 60,000장으로 `dataloaders = {'train': ..., 'val': ...}` 실전 패턴 완성 | 완료 |
 | 7 | [3.전이학습하기](2.딥러닝%20활용/3.전이학습하기/3.전이학습하기.ipynb) | CPU vs GPU(`DEVICE`), `timm.create_model(..., num_classes=10)`, `CrossEntropyLoss`, `AdamW`, 학습 루프 핵심 5줄, `torch.save(state_dict)` | **이미 잘 보는 눈 빌려 학습하기**: 1~6단계로 쪼개서 손글씨 10종 전이학습 루프와 모델 저장(`.pt`)까지 완주 | 완료 |
 | 8 | [4.모델 평가하기](2.딥러닝%20활용/4.모델%20평가하기/4.모델%20평가하기.ipynb) | `train`/`val` 분리, `Loss`·`Accuracy`·`Precision`·`Recall`·`F1Score`·`ConfusionMatrix`, `pandas` `to_csv`, `matplotlib` 혼동행렬 시각화 | **모의고사 성적표**: 사과 vs 토마토(`CC0`, 2.3MB)로 5대 지표·CSV 성적표·혼동행렬까지 한 번에 확인 | 완료 |
-| 9 | [5.model.py로 모델 관리하기](2.딥러닝%20활용/5.model.py로%20모델%20관리하기/5.model.py로%20모델%20관리하기.ipynb) | `model.py`(`class Model(nn.Module)` + `forward`), Freeze(`requires_grad_(False)` + `get_classifier()`), `Normalize` 내장 | **실전 프로젝트 모듈화**: 12줄 `model.py` 로 모델·Freeze·정규화를 묶어 학습 노트북을 깔끔하게 관리하고 ONNX 배포 준비 | 완료 |
-| 10 | `2.이미지 분류와 ONNX 배포/10.PyTorch와 timm 모델을 ONNX로 변환/10.PyTorch와 timm 모델을 ONNX로 변환.ipynb` | ONNX 포맷 개념, `torch.onnx.export`, 동적 배치 축, `onnx.checker` 모델 구조 검증 | **만국 공통 설계도(PDF)**: 학습한 `timm` 모델을 PyTorch 밖에서도 열리는 `.onnx` 파일로 변환 | 예정 |
-| 11 | `2.이미지 분류와 ONNX 배포/11.ONNX Runtime CPU 추론과 배포/11.ONNX Runtime CPU 추론과 배포.ipynb` | PyTorch 없이 `onnxruntime` + `NumPy` + `Pillow` 만으로 추론, 수치 일치(`np.allclose`)·속도 비교, 폴더 일괄 분류기 | **가벼운 배포 엔진**: 무거운 학습 도구를 떼어내고 독립 실행 추론 모듈 완성 | 예정 |
+| 9 | [5.전이학습한 모델 예측하기](2.딥러닝%20활용/5.전이학습한%20모델%20예측하기/5.전이학습한%20모델%20예측하기.ipynb) | ONNX 포맷 변환(`torch.onnx.export`), `onnxruntime` + NumPy CPU 추론, 수동 정규화(`mean`/`std`)의 불편함 체험 | **직접 학습한 모델 예측하기**: `.pt` 를 `.onnx` 로 변환해 예측해 보고, 왜 정규화를 모델 안에 넣어야 하는지 체감 | 완료 |
+| 10 | [6.model.py로 모델 관리하기](2.딥러닝%20활용/6.model.py로%20모델%20관리하기/6.model.py로%20모델%20관리하기.ipynb) | `model.py`(`class Model(nn.Module)` + `forward`), Freeze(`requires_grad_(False)` + `get_classifier()`), `Normalize` 내장 | **5강 불편함 한 방에 해결**: 12줄 `model.py` 로 모델·Freeze·정규화를 묶어 깔끔하게 관리하고 ONNX 배포 준비 | 완료 |
+| 11 | `2.딥러닝 활용/7.ONNX Runtime 배포 완성/7.ONNX Runtime 배포 완성.ipynb` | `model.py` 기반 ONNX 변환(정규화 내장), PyTorch 없이 `onnxruntime` + `NumPy` 초간단 추론, 수치 일치(`np.allclose`)·속도 비교 | **가벼운 배포 엔진 완성**: 무거운 학습 도구를 떼어내고 정규화 걱정 없는 독립 실행 추론 모듈 완성 | 예정 |
 
 ---
 
@@ -71,10 +71,12 @@
 
 ---
 
-## 부록 (선택 과정): `intel/pytorch` Docker 실습 환경
+## 부록 (선택 과정): Intel XPU (Intel GPU) & `intel/pytorch` Docker 실습 환경
 
-- **대상**: 운영체제별 패키지 충돌 없이 통일된 강의실 환경을 원하거나, Intel CPU 최적화 컨테이너를 사용해 보고 싶은 학습자
-- **내용**: 공식 [`intel/pytorch`](https://hub.docker.com/r/intel/pytorch) 이미지(`intel/pytorch:cpu-2.15.0-ubi9` 등)를 내려받아 현재 교재 폴더를 마운트하고 Jupyter Notebook을 실행하는 방법 안내 (자세한 명령은 [README.md](README.md) 참고)
+- **대상**: Intel Arc / 내장 GPU(`xpu`)로 학습 속도를 높이고 싶거나, 운영체제별 패키지 충돌 없이 통일된 강의실 컨테이너 환경을 원하는 학습자
+- **내용**:
+  - **Intel XPU**: PyTorch XPU 인덱스(`--index-url https://download.pytorch.org/whl/xpu`) 설치 및 `torch.xpu.is_available()` 로 `DEVICE = torch.device("xpu")` 전환 안내
+  - **`intel/pytorch` Docker**: 공식 [`intel/pytorch`](https://hub.docker.com/r/intel/pytorch) 이미지(`intel/pytorch:cpu-2.15.0-ubi9` 등)로 현재 교재 폴더를 마운트하고 Jupyter Notebook을 실행하는 방법 안내 (자세한 명령은 [README.md](README.md) 참고)
 
 ---
 

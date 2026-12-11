@@ -1,7 +1,8 @@
 import torch.nn as nn
 import timm
-from timm.data.constants import IMAGENET_DEFAULT_MEAN,IMAGENET_DEFAULT_STD
-from torchvision.transforms import Normalize
+from timm.data.constants import IMAGENET_DEFAULT_MEAN, IMAGENET_DEFAULT_STD
+from torchvision.transforms.v2 import Normalize
+
 
 class Model(nn.Module):
     def __init__(self, model_name, num_classes):
@@ -10,7 +11,7 @@ class Model(nn.Module):
         self.model = timm.create_model(model_name, pretrained=True, num_classes=self.num_classes)
         self.model.requires_grad_(False)
         self.model.get_classifier().requires_grad_(True)
-        self.norm = Normalize(mean=IMAGENET_DEFAULT_MEAN, std=IMAGENET_DEFAULT_STD)
+        self.norm = Normalize(IMAGENET_DEFAULT_MEAN, IMAGENET_DEFAULT_STD)
 
     def forward(self, x):
         return self.model(self.norm(x))

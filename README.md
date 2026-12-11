@@ -33,22 +33,22 @@
 
 ### 2. 이미지 분류 모델 학습과 ONNX 배포 (7강)
 
-| 강 | 단원명                                                                                                        | 핵심 키워드                                                                                    | 상태 |
-| :-: | :------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------- | :--: |
-| 5 | [1.모델 예측하기](<2.딥러닝%20활용/1.모델%20예측하기/1.모델%20예측하기.ipynb>)                                | `timm.create_model(..., pretrained=True)`, `eval()`, `no_grad()`, `클래스명.txt`, `list_models()` | 완료 |
-| 6 | [2.데이터 수집과 DataLoader](<2.딥러닝%20활용/2.데이터%20수집과%20DataLoader/2.데이터%20수집과%20DataLoader.ipynb>) | 데이터 수집 3가지, `MNIST` · `ImageFolder`, `DataLoader` 배치·셔플, `dataloaders` 딕셔너리    | 완료 |
-| 7 | [3.전이학습하기](2.딥러닝%20활용/3.전이학습하기/3.전이학습하기.ipynb) | CPU vs GPU(`DEVICE`), `timm` 전이학습, `CrossEntropyLoss`, `AdamW`, 학습 루프 5줄, `torch.save` | 완료 |
-| 8 | [4.모델 평가하기](2.딥러닝%20활용/4.모델%20평가하기/4.모델%20평가하기.ipynb) | `train`/`val` 평가, `torchmetrics`(Accuracy·Precision·Recall·F1Score·ConfusionMatrix), `pandas` `to_csv`, `matplotlib` | 완료 |
-| 9 | [5.model.py로 모델 관리하기](2.딥러닝%20활용/5.model.py로%20모델%20관리하기/5.model.py로%20모델%20관리하기.ipynb) | `model.py` 모듈화, `nn.Module` · `forward`, Freeze(`requires_grad_`), `Normalize` 내장 | 완료 |
-| 10 | `2.이미지 분류와 ONNX 배포/10.PyTorch와 timm 모델을 ONNX로 변환/10.PyTorch와 timm 모델을 ONNX로 변환.ipynb` | `torch.onnx.export`, 동적 배치, `onnx.checker`                                             | 예정 |
-| 11 | `2.이미지 분류와 ONNX 배포/11.ONNX Runtime CPU 추론과 배포/11.ONNX Runtime CPU 추론과 배포.ipynb`           | `onnxruntime`, NumPy 추론, 속도 비교, 폴더 분류기                                            | 예정 |
+| 강 | 단원명                                                                                                             | 핵심 키워드                                                                                                                            | 상태 |
+| :-: | :----------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------- | :--: |
+| 5 | [1.모델 예측하기](<2.딥러닝%20활용/1.모델%20예측하기/1.모델%20예측하기.ipynb>)                                      | `timm.create_model(..., pretrained=True)`, `eval()`, `no_grad()`, `클래스명.txt`, `list_models()`                            | 완료 |
+| 6 | [2.데이터 수집과 DataLoader](<2.딥러닝%20활용/2.데이터%20수집과%20DataLoader/2.데이터%20수집과%20DataLoader.ipynb>) | 데이터 수집 3가지, `MNIST` · `ImageFolder`, `DataLoader` 배치·셔플, `dataloaders` 딕셔너리                                   | 완료 |
+| 7 | [3.전이학습하기](<2.딥러닝%20활용/3.전이학습하기/3.전이학습하기.ipynb>)                                             | CPU vs GPU(`DEVICE`), `timm` 전이학습, `CrossEntropyLoss`, `AdamW`, 학습 루프 5줄, `torch.save`                              | 완료 |
+| 8 | [4.모델 평가하기](<2.딥러닝%20활용/4.모델%20평가하기/4.모델%20평가하기.ipynb>)                                      | `train`/`val` 평가, `torchmetrics`(Accuracy·Precision·Recall·F1Score·ConfusionMatrix), `pandas` `to_csv`, `matplotlib` | 완료 |
+| 9 | [5.전이학습한 모델 예측하기](<2.딥러닝%20활용/5.전이학습한%20모델%20예측하기/5.전이학습한%20모델%20예측하기.ipynb>) | ONNX 변환(`torch.onnx.export`), `onnxruntime` CPU 예측, 수동 정규화 불편함 체험                                                     | 완료 |
+| 10 | [6.model.py로 모델 관리하기](<2.딥러닝%20활용/6.model.py로%20모델%20관리하기/6.model.py로%20모델%20관리하기.ipynb>) | `model.py` 모듈화, `nn.Module` · `forward`, Freeze(`requires_grad_`), `Normalize` 내장                                      | 완료 |
+| 11 | `2.딥러닝 활용/7.ONNX Runtime 배포 완성/7.ONNX Runtime 배포 완성.ipynb`                                               | `model.py` → ONNX 정규화 내장 배포, 수치 일치(`np.allclose`) · 속도 비교, 폴더 분류기                                               | 예정 |
 
 ### 3. 객체 탐지와 세그멘테이션 (4강)
 
-| 강 | 단원명                                                                                                               | 핵심 키워드                                      | 상태 |
-| :-: | :------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------- | :--: |
-| 12 | `3.객체 탐지와 세그멘테이션/12.탐지와 세그멘테이션 이해하기/12.탐지와 세그멘테이션 이해하기.ipynb`                 | 분류 vs 탐지 vs 세그멘테이션, BBox, IoU          | 예정 |
-| 13 | `3.객체 탐지와 세그멘테이션/13.Roboflow로 데이터셋 구축하기/13.Roboflow로 데이터셋 구축하기.ipynb`                 | Roboflow 라벨링, 증강, YOLO 포맷(`data.yaml`)  | 예정 |
+| 강 | 단원명                                                                                                               | 핵심 키워드                                          | 상태 |
+| :-: | :------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------- | :--: |
+| 12 | `3.객체 탐지와 세그멘테이션/12.탐지와 세그멘테이션 이해하기/12.탐지와 세그멘테이션 이해하기.ipynb`                 | 분류 vs 탐지 vs 세그멘테이션, BBox, IoU              | 예정 |
+| 13 | `3.객체 탐지와 세그멘테이션/13.Roboflow로 데이터셋 구축하기/13.Roboflow로 데이터셋 구축하기.ipynb`                 | Roboflow 라벨링, 증강, YOLO 포맷(`data.yaml`)      | 예정 |
 | 14 | `3.객체 탐지와 세그멘테이션/14.YOLO로 객체 탐지 맛보기/14.YOLO로 객체 탐지 맛보기.ipynb`                           | `LibreYOLO` (MIT) CPU 탐지 체험, Confidence 임계값 | 예정 |
 | 15 | `3.객체 탐지와 세그멘테이션/15.세그멘테이션 맛보기와 YOLO ONNX 연결/15.세그멘테이션 맛보기와 YOLO ONNX 연결.ipynb` | 세그멘테이션 맛보기, `LibreYOLO` → ONNX 배포 연결 | 예정 |
 
@@ -80,13 +80,33 @@ pip install timm torchmetrics pandas numpy pillow matplotlib onnx onnxscript onn
 pip install libreyolo
 ```
 
+### 2) 선택 과정 (부록): Intel XPU (Intel GPU) & `intel/pytorch` Docker 환경
 
-### 2) 선택 과정 (부록): `intel/pytorch` Docker 환경
+Intel Arc / 내장 GPU(XPU)로 학습 속도를 높이고 싶거나, 운영체제 차이 없이 통일된 컨테이너 환경을 쓰고 싶다면 아래 선택 과정을 활용할 수 있습니다.
 
-운영체제 차이 없이 통일된 실습 환경을 쓰고 싶거나 Intel CPU 최적화 컨테이너를 활용하고 싶다면 공식 [`intel/pytorch`](https://hub.docker.com/r/intel/pytorch) 이미지를 선택적으로 사용할 수 있습니다.
+#### A. Intel GPU (`XPU`) 가속 사용하기
+```bash
+# Intel GPU(XPU) 지원 PyTorch 설치
+pip install torch torchvision --index-url https://download.pytorch.org/whl/xpu
+```
+
+노트북의 장치 설정(`DEVICE`)을 아래처럼 바꾸면 NVIDIA GPU(`cuda`) · Intel GPU(`xpu`) · CPU 순으로 자동 선택됩니다.
+```python
+import torch
+
+if torch.cuda.is_available():
+    DEVICE = torch.device("cuda")
+elif hasattr(torch, "xpu") and torch.xpu.is_available():
+    DEVICE = torch.device("xpu")
+else:
+    DEVICE = torch.device("cpu")
+```
+
+#### B. `intel/pytorch` Docker 컨테이너 사용하기
+공식 [`intel/pytorch`](https://hub.docker.com/r/intel/pytorch) 이미지를 선택적으로 사용할 수 있습니다.
 
 ```bash
-# Intel CPU 최적화 PyTorch 이미지 내려받기 (최신 태그는 Docker Hub 참고)
+# Intel 최적화 PyTorch 이미지 내려받기 (최신 태그는 Docker Hub 참고)
 docker pull intel/pytorch:cpu-2.15.0-ubi9
 
 # 현재 교재 폴더를 컨테이너에 연결하고 Jupyter 실행용 포트(8888) 열기
