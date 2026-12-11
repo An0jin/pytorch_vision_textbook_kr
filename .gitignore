@@ -19,6 +19,7 @@
 !**/CURRICULUM.md
 !**/README.md
 !**/*.ipynb
+!**/*.py
 !**/*.png
 !**/*.jpg
 !**/*.txt
