@@ -41,7 +41,7 @@
 | 8 | [4.모델 평가하기](<2.딥러닝%20활용/4.모델%20평가하기/4.모델%20평가하기.ipynb>)                                      | `train`/`val` 평가, `torchmetrics`(Accuracy·Precision·Recall·F1Score·ConfusionMatrix), `pandas` `to_csv`, `matplotlib` | 완료 |
 | 9 | [5.전이학습한 모델 예측하기](<2.딥러닝%20활용/5.전이학습한%20모델%20예측하기/5.전이학습한%20모델%20예측하기.ipynb>) | ONNX 변환(`torch.onnx.export`), `onnxruntime` CPU 예측, 수동 정규화 불편함 체험                                                     | 완료 |
 | 10 | [6.model.py로 모델 관리하기](<2.딥러닝%20활용/6.model.py로%20모델%20관리하기/6.model.py로%20모델%20관리하기.ipynb>) | `model.py` 모듈화, `nn.Module` · `forward`, Freeze(`requires_grad_`), `Normalize` 내장                                      | 완료 |
-| 11 | `2.딥러닝 활용/7.ONNX Runtime 배포 완성/7.ONNX Runtime 배포 완성.ipynb`                                               | `model.py` → ONNX 정규화 내장 배포, 수치 일치(`np.allclose`) · 속도 비교, 폴더 분류기                                               | 예정 |
+| 11 | [7.xpu (선택 과정)](<2.딥러닝%20활용/7.xpu/7.xpu.ipynb>)                                                             | Docker(`intel/pytorch:latest`), VS Code Dev Containers, Intel GPU(`xpu`) 가속 학습                                                   | 완료 |
 
 ### 3. 객체 탐지와 세그멘테이션 (4강)
 
@@ -80,17 +80,23 @@ pip install timm torchmetrics pandas numpy pillow matplotlib onnx onnxscript onn
 pip install libreyolo
 ```
 
-### 2) 선택 과정 (부록): Intel XPU (Intel GPU) & `intel/pytorch` Docker 환경
+### 2) 선택 과정 (부록): Intel XPU (`intel/pytorch:latest` Docker 환경)
 
-Intel Arc / 내장 GPU(XPU)로 학습 속도를 높이고 싶거나, 운영체제 차이 없이 통일된 컨테이너 환경을 쓰고 싶다면 아래 선택 과정을 활용할 수 있습니다.
+Intel Arc / 내장 GPU(XPU)로 학습 속도를 높이고 싶다면 별도 드라이버·패키지 설치 없이 공식 [`intel/pytorch:latest`](https://hub.docker.com/r/intel/pytorch) Docker 컨테이너만으로 바로 실행할 수 있습니다. (자세한 안내는 [7.xpu.ipynb](<2.딥러닝%20활용/7.xpu/7.xpu.ipynb>) 참고)
 
-#### A. Intel GPU (`XPU`) 가속 사용하기
 ```bash
-# Intel GPU(XPU) 지원 PyTorch 설치
-pip install torch torchvision --index-url https://download.pytorch.org/whl/xpu
+DEVICE=${DEVICE:-/dev/dri/renderD128}
+DEVICE_GRP=$(stat --format %g $DEVICE)
+docker run -it --rm \
+    --device $DEVICE \
+    --group-add $DEVICE_GRP \
+    -v /dev/dri/by-path:/dev/dri/by-path \
+    --ipc=host \
+    intel/pytorch:latest
 ```
 
-노트북의 장치 설정(`DEVICE`)을 아래처럼 바꾸면 NVIDIA GPU(`cuda`) · Intel GPU(`xpu`) · CPU 순으로 자동 선택됩니다.
+컨테이너 안에서 노트북의 장치 설정(`DEVICE`)을 아래처럼 지정하면 Intel GPU(`xpu`)로 자동 가속됩니다.
+
 ```python
 import torch
 
@@ -101,16 +107,3 @@ elif hasattr(torch, "xpu") and torch.xpu.is_available():
 else:
     DEVICE = torch.device("cpu")
 ```
-
-#### B. `intel/pytorch` Docker 컨테이너 사용하기
-공식 [`intel/pytorch`](https://hub.docker.com/r/intel/pytorch) 이미지를 선택적으로 사용할 수 있습니다.
-
-```bash
-# Intel 최적화 PyTorch 이미지 내려받기 (최신 태그는 Docker Hub 참고)
-docker pull intel/pytorch:cpu-2.15.0-ubi9
-
-# 현재 교재 폴더를 컨테이너에 연결하고 Jupyter 실행용 포트(8888) 열기
-docker run -it --rm -p 8888:8888 -v "$(pwd):/workspace" -w /workspace intel/pytorch:cpu-2.15.0-ubi9 bash
-```
-
-컨테이너 안에서 필요한 추가 패키지(`timm`, `onnx`, `onnxruntime`, `jupyter` 등)를 설치한 뒤 `jupyter lab --ip=0.0.0.0 --allow-root` 로 브라우저에서 노트북을 열어 실습할 수 있습니다.

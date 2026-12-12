@@ -54,7 +54,7 @@
 | 8 | [4.모델 평가하기](2.딥러닝%20활용/4.모델%20평가하기/4.모델%20평가하기.ipynb) | `train`/`val` 분리, `Loss`·`Accuracy`·`Precision`·`Recall`·`F1Score`·`ConfusionMatrix`, `pandas` `to_csv`, `matplotlib` 혼동행렬 시각화 | **모의고사 성적표**: 사과 vs 토마토(`CC0`, 2.3MB)로 5대 지표·CSV 성적표·혼동행렬까지 한 번에 확인 | 완료 |
 | 9 | [5.전이학습한 모델 예측하기](2.딥러닝%20활용/5.전이학습한%20모델%20예측하기/5.전이학습한%20모델%20예측하기.ipynb) | ONNX 포맷 변환(`torch.onnx.export`), `onnxruntime` + NumPy CPU 추론, 수동 정규화(`mean`/`std`)의 불편함 체험 | **직접 학습한 모델 예측하기**: `.pt` 를 `.onnx` 로 변환해 예측해 보고, 왜 정규화를 모델 안에 넣어야 하는지 체감 | 완료 |
 | 10 | [6.model.py로 모델 관리하기](2.딥러닝%20활용/6.model.py로%20모델%20관리하기/6.model.py로%20모델%20관리하기.ipynb) | `model.py`(`class Model(nn.Module)` + `forward`), Freeze(`requires_grad_(False)` + `get_classifier()`), `Normalize` 내장 | **5강 불편함 한 방에 해결**: 12줄 `model.py` 로 모델·Freeze·정규화를 묶어 깔끔하게 관리하고 ONNX 배포 준비 | 완료 |
-| 11 | `2.딥러닝 활용/7.ONNX Runtime 배포 완성/7.ONNX Runtime 배포 완성.ipynb` | `model.py` 기반 ONNX 변환(정규화 내장), PyTorch 없이 `onnxruntime` + `NumPy` 초간단 추론, 수치 일치(`np.allclose`)·속도 비교 | **가벼운 배포 엔진 완성**: 무거운 학습 도구를 떼어내고 정규화 걱정 없는 독립 실행 추론 모듈 완성 | 예정 |
+| 11 | [7.xpu (선택 과정)](2.딥러닝%20활용/7.xpu/7.xpu.ipynb) | Docker(`intel/pytorch:latest`), Linux/WSL2 실행, VS Code `Dev Containers`, `torch.xpu.is_available()`, `model.py` XPU 가속 학습 | **대용량 데이터 GPU 가속**: 기존 가상환경을 건드리지 않고 Docker로 Intel GPU(`xpu`)를 켜서 학습 가속 체험 | 완료 |
 
 ---
 
@@ -71,12 +71,10 @@
 
 ---
 
-## 부록 (선택 과정): Intel XPU (Intel GPU) & `intel/pytorch` Docker 실습 환경
+## 부록 (선택 과정): Intel XPU (`intel/pytorch:latest` Docker 실습 환경)
 
-- **대상**: Intel Arc / 내장 GPU(`xpu`)로 학습 속도를 높이고 싶거나, 운영체제별 패키지 충돌 없이 통일된 강의실 컨테이너 환경을 원하는 학습자
-- **내용**:
-  - **Intel XPU**: PyTorch XPU 인덱스(`--index-url https://download.pytorch.org/whl/xpu`) 설치 및 `torch.xpu.is_available()` 로 `DEVICE = torch.device("xpu")` 전환 안내
-  - **`intel/pytorch` Docker**: 공식 [`intel/pytorch`](https://hub.docker.com/r/intel/pytorch) 이미지(`intel/pytorch:cpu-2.15.0-ubi9` 등)로 현재 교재 폴더를 마운트하고 Jupyter Notebook을 실행하는 방법 안내 (자세한 명령은 [README.md](README.md) 참고)
+- **대상**: Intel Arc / 내장 GPU(`xpu`)로 학습 속도를 높이고 싶거나, 패키지 충돌 없이 통일된 Docker 컨테이너 환경을 원하는 학습자
+- **내용**: 공식 [`intel/pytorch:latest`](https://hub.docker.com/r/intel/pytorch) Docker 컨테이너(`/dev/dri/renderD128` 장치 마운트)만으로 별도 XPU 설치 없이 Intel GPU 가속 실습 진행 ([7.xpu.ipynb](2.딥러닝%20활용/7.xpu/7.xpu.ipynb) · [README.md](README.md) 참고)
 
 ---
 
