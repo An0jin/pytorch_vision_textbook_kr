@@ -43,14 +43,13 @@
 | 10 | [6.model.py로 모델 관리하기](<2.딥러닝%20활용/6.model.py로%20모델%20관리하기/6.model.py로%20모델%20관리하기.ipynb>) | `model.py` 모듈화, `nn.Module` · `forward`, Freeze(`requires_grad_`), `Normalize` 내장                                      | 완료 |
 | 11 | [7.xpu (선택 과정)](<2.딥러닝%20활용/7.xpu/7.xpu.ipynb>)                                                             | Docker(`intel/pytorch:latest`), VS Code Dev Containers, Intel GPU(`xpu`) 가속 학습                                                   | 완료 |
 
-### 3. 객체 탐지와 세그멘테이션 (4강)
+### 3. 딥러닝 심화 — `Sigmoid` (`ultralytics`) & `L2 Normalize` (예정)
 
-| 강 | 단원명                                                                                                               | 핵심 키워드                                          | 상태 |
-| :-: | :------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------- | :--: |
-| 12 | [1.탐지와 세그멘테이션 이해하기](<3.객체%20탐지와%20세그멘테이션/1.탐지와%20세그멘테이션%20이해하기/1.탐지와%20세그멘테이션%20이해하기.ipynb>) | 분류 vs 탐지 vs 세그멘테이션, BBox, 신뢰도, IoU, 시맨틱 vs 인스턴스 (코드 ZERO) | 완료 |
-| 13 | `3.객체 탐지와 세그멘테이션/13.Roboflow로 데이터셋 구축하기/13.Roboflow로 데이터셋 구축하기.ipynb`                 | Roboflow 라벨링, 증강, YOLO 포맷(`data.yaml`)      | 예정 |
-| 14 | `3.객체 탐지와 세그멘테이션/14.YOLO로 객체 탐지 맛보기/14.YOLO로 객체 탐지 맛보기.ipynb`                           | `LibreYOLO` (MIT) CPU 탐지 체험, Confidence 임계값 | 예정 |
-| 15 | `3.객체 탐지와 세그멘테이션/15.세그멘테이션 맛보기와 YOLO ONNX 연결/15.세그멘테이션 맛보기와 YOLO ONNX 연결.ipynb` | 세그멘테이션 맛보기, `LibreYOLO` → ONNX 배포 연결 | 예정 |
+| 강 | 단원명 | 핵심 키워드 | 상태 |
+| :-: | :--- | :--- | :--: |
+| 12 | [1.딥러닝 모델이 이미지를 보는 다른 방법](<3.딥러닝%20심화/1.딥러닝%20모델이%20이미지를%20보는%20다른%20방법/1.딥러닝%20모델이%20이미지를%20보는%20다른%20방법.ipynb>) | `Softmax` vs `Sigmoid` vs `L2 Normalize`, 짝꿍 `Loss` · `Optimizer` (코드 ZERO) | 완료 |
+| 13 | [2.L2 Normalize로 유사도 비교하기](<3.딥러닝%20심화/2.L2%20Normalize로%20유사도%20비교하기/2.L2%20Normalize로%20유사도%20비교하기.ipynb>) | `F.normalize`, `FeatureModel`, `CosineEmbeddingLoss` + `AdamW` 전이학습, ONNX 유사도 예측 | 완료 |
+| 14 | `3.딥러닝 심화/3.YOLO로 객체 탐지 맛보기.ipynb` | `Sigmoid` 기반 `ultralytics` YOLO CPU 추론 체험, 3줄 학습 코드 소개 | 예정 |
 
 ---
 
@@ -74,10 +73,10 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 pip install timm torchmetrics pandas numpy pillow matplotlib onnx onnxscript onnxruntime jupyter ipykernel
 ```
 
-3대단원(14~15강) `LibreYOLO` (MIT 라이선스) 실습 시에는 아래 패키지를 추가로 설치합니다.
+3대단원(14~15강) `ultralytics` YOLO 실습 시에는 아래 패키지를 추가로 설치합니다.
 
 ```bash
-pip install libreyolo
+pip install ultralytics
 ```
 
 ### 2) 선택 과정 (부록): Intel XPU (`intel/pytorch:latest` Docker 환경)
