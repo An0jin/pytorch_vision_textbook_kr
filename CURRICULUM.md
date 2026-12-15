@@ -66,7 +66,9 @@
 | :---: | :--- | :--- | :--- | :---: |
 | 12 | [1.딥러닝 모델이 이미지를 보는 다른 방법](3.딥러닝%20심화/1.딥러닝%20모델이%20이미지를%20보는%20다른%20방법/1.딥러닝%20모델이%20이미지를%20보는%20다른%20방법.ipynb) | `Softmax` vs `Sigmoid` vs `L2 Normalize` 비교, 각 방식별 짝꿍 `Loss`(`CrossEntropyLoss`/`BCEWithLogitsLoss`/`CosineEmbeddingLoss`) & `Optimizer`(`AdamW`/`SGD`) | **같은 사진, 3가지 시선**: 1개 고르기(`Softmax`) · 여러 개 O/X(`Sigmoid`) · 닮은 정도(`L2 Normalize`) 완전 정리 | 완료 |
 | 13 | [2.L2 Normalize로 유사도 비교하기](3.딥러닝%20심화/2.L2%20Normalize로%20유사도%20비교하기/2.L2%20Normalize로%20유사도%20비교하기.ipynb) | `F.normalize`, `FeatureModel` (Freeze + `Normalize` + `L2 Normalize`), `CosineEmbeddingLoss` + `AdamW` 전이학습, ONNX 변환 & `onnxruntime` 유사도 예측 | **닮은꼴 전이학습 & ONNX 배포**: 사과(`+1`)는 가깝게, 토마토(`-1`)는 멀게 학습한 뒤 PyTorch 없이 ONNX로 몇 % 닮았는지 예측 | 완료 |
-| 14 | `3.딥러닝 심화/3.YOLO로 객체 탐지 맛보기.ipynb` | `Sigmoid` 기반 `ultralytics` YOLO CPU 추론 체험, `boxes` 파싱·`conf` 조절, **3줄 학습 코드(`model.train`) 소개** | **한 번 보고 다 찾기**: CPU에서 추론은 1초 만에 바로 체험하고, 무거운 학습은 3줄 코드 구조만 이해 | 예정 |
+| 14 | [3.Roboflow로 데이터셋 구축하기](3.딥러닝%20심화/3.Roboflow로%20데이터셋%20구축하기/3.Roboflow로%20데이터셋%20구축하기.ipynb) | Roboflow Universe 주소 구조(`워크스페이스/프로젝트`), `.env`(`python-dotenv`) API 키 관리, `roboflow` 다운로드 | **공개 데이터셋 받기**: 직접 라벨링하지 않고 Public Domain 데이터셋을 안전하게 내려받기 | 완료 |
+| 15 | [4.YOLO로 객체 탐지 맛보기](3.딥러닝%20심화/4.YOLO로%20객체%20탐지%20맛보기/4.YOLO로%20객체%20탐지%20맛보기.ipynb) | `ultralytics` YOLO CPU 추론, `data.yaml` · `labels/*.txt` 구조, 3줄 학습 코드, **ONNX(`nms=True`) 변환 & `onnxruntime` 예측** | **한 번 보고 다 찾기**: YOLO 추론부터 데이터셋 읽기, ONNX 경량 배포까지 한 번에 체험 | 완료 |
+| 16 | [5.여러 모델 조합해서 활용하기](3.딥러닝%20심화/5.여러%20모델%20조합해서%20활용하기/5.여러%20모델%20조합해서%20활용하기.ipynb) | `marquis03/cats-and-dogs`(`Apache 2.0`) `Softmax` 전이학습 → `YOLO` 사람 탐지 → `Pillow` `crop()` → 동물상 판별 | **두 모델 이어 붙이기**: 직접 전이학습한 2클래스 분류 모델로 잘라낸 인물이 강아지상·고양이상 중 어디에 가까운지 판별 | 완료 |
 
 ---
 

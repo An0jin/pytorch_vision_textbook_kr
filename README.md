@@ -49,7 +49,9 @@
 | :-: | :--- | :--- | :--: |
 | 12 | [1.딥러닝 모델이 이미지를 보는 다른 방법](<3.딥러닝%20심화/1.딥러닝%20모델이%20이미지를%20보는%20다른%20방법/1.딥러닝%20모델이%20이미지를%20보는%20다른%20방법.ipynb>) | `Softmax` vs `Sigmoid` vs `L2 Normalize`, 짝꿍 `Loss` · `Optimizer` (코드 ZERO) | 완료 |
 | 13 | [2.L2 Normalize로 유사도 비교하기](<3.딥러닝%20심화/2.L2%20Normalize로%20유사도%20비교하기/2.L2%20Normalize로%20유사도%20비교하기.ipynb>) | `F.normalize`, `FeatureModel`, `CosineEmbeddingLoss` + `AdamW` 전이학습, ONNX 유사도 예측 | 완료 |
-| 14 | `3.딥러닝 심화/3.YOLO로 객체 탐지 맛보기.ipynb` | `Sigmoid` 기반 `ultralytics` YOLO CPU 추론 체험, 3줄 학습 코드 소개 | 예정 |
+| 14 | [3.Roboflow로 데이터셋 구축하기](<3.딥러닝%20심화/3.Roboflow로%20데이터셋%20구축하기/3.Roboflow로%20데이터셋%20구축하기.ipynb>) | Roboflow Universe 링크 구조, `.env`(`python-dotenv`) + `roboflow` 데이터셋 다운로드 | 완료 |
+| 15 | [4.YOLO로 객체 탐지 맛보기](<3.딥러닝%20심화/4.YOLO로%20객체%20탐지%20맛보기/4.YOLO로%20객체%20탐지%20맛보기.ipynb>) | `ultralytics` YOLO CPU 추론, `data.yaml`/`.txt` 라벨 읽기, ONNX(`nms=True`) · `onnxruntime` 예측 | 완료 |
+| 16 | [5.여러 모델 조합해서 활용하기](<3.딥러닝%20심화/5.여러%20모델%20조합해서%20활용하기/5.여러%20모델%20조합해서%20활용하기.ipynb>) | `cats-and-dogs`(`Apache 2.0`) 전이학습 + YOLO 탐지 + `Pillow` `crop()` + `Softmax` 동물상 판별 | 완료 |
 
 ---
 
