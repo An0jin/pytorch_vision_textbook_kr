@@ -16,9 +16,6 @@
 !**/README.md
 !**/*.ipynb
 !**/*.py
-!**/*.png
-!**/*.jpg
-!**/*.jpeg
 !**/*.txt
 !**/*.csv
 !**/*.yaml
