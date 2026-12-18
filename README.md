@@ -39,72 +39,18 @@
 | 6 | [2.데이터 수집과 DataLoader](<2.딥러닝%20활용/2.데이터%20수집과%20DataLoader/2.데이터%20수집과%20DataLoader.ipynb>) | 데이터 수집 3가지, `MNIST` · `ImageFolder`, `DataLoader` 배치·셔플, `dataloaders` 딕셔너리                                   | 완료 |
 | 7 | [3.전이학습하기](<2.딥러닝%20활용/3.전이학습하기/3.전이학습하기.ipynb>)                                             | CPU vs GPU(`DEVICE`), `timm` 전이학습, `CrossEntropyLoss`, `AdamW`, 학습 루프 5줄, `torch.save`                              | 완료 |
 | 8 | [4.모델 평가하기](<2.딥러닝%20활용/4.모델%20평가하기/4.모델%20평가하기.ipynb>)                                      | `train`/`val` 평가, `torchmetrics`(Accuracy·Precision·Recall·F1Score·ConfusionMatrix), `pandas` `to_csv`, `matplotlib` | 완료 |
-| 9 | [5.전이학습한 모델 예측하기](<2.딥러닝%20활용/5.전이학습한%20모델%20예측하기/5.전이학습한%20모델%20예측하기.ipynb>) | ONNX 변환(`torch.onnx.export`), `onnxruntime` CPU 예측, 수동 정규화 불편함 체험                                                     | 완료 |
+| 9 | [5.전이학습한 모델 예측하기](<2.딥러닝%20활용/5.전이학습한%20모델%20예측하기/5.전이학습한%20모델%20예측하기.ipynb>) | ONNX 변환(`torch.onnx.export`), `onnxruntime` CPU 예측, 수동 정규화 불편함 체험                                                    | 완료 |
 | 10 | [6.model.py로 모델 관리하기](<2.딥러닝%20활용/6.model.py로%20모델%20관리하기/6.model.py로%20모델%20관리하기.ipynb>) | `model.py` 모듈화, `nn.Module` · `forward`, Freeze(`requires_grad_`), `Normalize` 내장                                      | 완료 |
-| 11 | [7.xpu (선택 과정)](<2.딥러닝%20활용/7.xpu/7.xpu.ipynb>)                                                             | Docker(`intel/pytorch:latest`), VS Code Dev Containers, Intel GPU(`xpu`) 가속 학습                                                   | 완료 |
+| 11 | [7.xpu (선택 과정)](<2.딥러닝%20활용/7.xpu/7.xpu.ipynb>)                                                            | Docker(`intel/pytorch:latest`), VS Code Dev Containers, Intel GPU(`xpu`) 가속 학습                                                 | 완료 |
 
 ### 3. 딥러닝 심화 — `Sigmoid` (`ultralytics`) & `L2 Normalize` (예정)
 
-| 강 | 단원명 | 핵심 키워드 | 상태 |
-| :-: | :--- | :--- | :--: |
-| 12 | [1.딥러닝 모델이 이미지를 보는 다른 방법](<3.딥러닝%20심화/1.딥러닝%20모델이%20이미지를%20보는%20다른%20방법/1.딥러닝%20모델이%20이미지를%20보는%20다른%20방법.ipynb>) | `Softmax` vs `Sigmoid` vs `L2 Normalize`, 짝꿍 `Loss` · `Optimizer` (코드 ZERO) | 완료 |
-| 13 | [2.L2 Normalize로 유사도 비교하기](<3.딥러닝%20심화/2.L2%20Normalize로%20유사도%20비교하기/2.L2%20Normalize로%20유사도%20비교하기.ipynb>) | `F.normalize`, `FeatureModel`, `CosineEmbeddingLoss` + `AdamW` 전이학습, ONNX 유사도 예측 | 완료 |
-| 14 | [3.Roboflow로 데이터셋 구축하기](<3.딥러닝%20심화/3.Roboflow로%20데이터셋%20구축하기/3.Roboflow로%20데이터셋%20구축하기.ipynb>) | Roboflow Universe 링크 구조, `.env`(`python-dotenv`) + `roboflow` 데이터셋 다운로드 | 완료 |
-| 15 | [4.YOLO로 객체 탐지 맛보기](<3.딥러닝%20심화/4.YOLO로%20객체%20탐지%20맛보기/4.YOLO로%20객체%20탐지%20맛보기.ipynb>) | `ultralytics` YOLO CPU 추론, `data.yaml`/`.txt` 라벨 읽기, ONNX(`nms=True`) · `onnxruntime` 예측 | 완료 |
-| 16 | [5.여러 모델 조합해서 활용하기](<3.딥러닝%20심화/5.여러%20모델%20조합해서%20활용하기/5.여러%20모델%20조합해서%20활용하기.ipynb>) | `cats-and-dogs`(`Apache 2.0`) 전이학습 + YOLO 탐지 + `Pillow` `crop()` + `Softmax` 동물상 판별 | 완료 |
+| 강 | 단원명                                                                                                                                                                | 핵심 키워드                                                                                                 | 상태 |
+| :-: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------- | :--: |
+| 12 | [1.딥러닝 모델이 이미지를 보는 다른 방법](<3.딥러닝%20심화/1.딥러닝%20모델이%20이미지를%20보는%20다른%20방법/1.딥러닝%20모델이%20이미지를%20보는%20다른%20방법.ipynb>) | `Softmax` vs `Sigmoid` vs `L2 Normalize`, 짝꿍 `Loss` · `Optimizer` (코드 ZERO)                  | 완료 |
+| 13 | [2.L2 Normalize로 유사도 비교하기](<3.딥러닝%20심화/2.L2%20Normalize로%20유사도%20비교하기/2.L2%20Normalize로%20유사도%20비교하기.ipynb>)                              | `F.normalize`, `FeatureModel`, `CosineEmbeddingLoss` + `AdamW` 전이학습, ONNX 유사도 예측           | 완료 |
+| 14 | [3.Roboflow로 데이터셋 구축하기](<3.딥러닝%20심화/3.Roboflow로%20데이터셋%20구축하기/3.Roboflow로%20데이터셋%20구축하기.ipynb>)                                        | Roboflow Universe 링크 구조, `.env`(`python-dotenv`) + `roboflow` 데이터셋 다운로드                   | 완료 |
+| 15 | [4.YOLO로 객체 탐지 맛보기](<3.딥러닝%20심화/4.YOLO로%20객체%20탐지%20맛보기/4.YOLO로%20객체%20탐지%20맛보기.ipynb>)                                                   | `ultralytics` YOLO CPU 추론, `data.yaml`/`.txt` 라벨 읽기, ONNX(`nms=True`) · `onnxruntime` 예측 | 완료 |
+| 16 | [5.여러 모델 조합해서 활용하기](<3.딥러닝%20심화/5.여러%20모델%20조합해서%20활용하기/5.여러%20모델%20조합해서%20활용하기.ipynb>)                                       | `cats-and-dogs`(`Apache 2.0`) 전이학습 + YOLO 탐지 + `Pillow` `crop()` + `Softmax` 동물상 판별    | 완료 |
 
----
-
-## 실습 환경 준비 (로컬 CPU 기준)
-
-### 1) 기본 방법: 로컬 Python 가상환경
-
-Python 3.10 이상 환경에서 가상환경을 만든 뒤 필요한 패키지를 설치합니다.
-
-```bash
-# 1. 가상환경 생성 및 활성화 (Linux / macOS)
-python -m venv .venv
-source .venv/bin/activate
-
-# (Windows PowerShell)
-# python -m venv .venv
-# .venv\Scripts\Activate.ps1
-
-# 2. CPU 전용 PyTorch 및 비전·ONNX 핵심 패키지 설치
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-pip install timm torchmetrics pandas numpy pillow matplotlib onnx onnxscript onnxruntime jupyter ipykernel
-```
-
-3대단원(14~15강) `ultralytics` YOLO 실습 시에는 아래 패키지를 추가로 설치합니다.
-
-```bash
-pip install ultralytics
-```
-
-### 2) 선택 과정 (부록): Intel XPU (`intel/pytorch:latest` Docker 환경)
-
-Intel Arc / 내장 GPU(XPU)로 학습 속도를 높이고 싶다면 별도 드라이버·패키지 설치 없이 공식 [`intel/pytorch:latest`](https://hub.docker.com/r/intel/pytorch) Docker 컨테이너만으로 바로 실행할 수 있습니다. (자세한 안내는 [7.xpu.ipynb](<2.딥러닝%20활용/7.xpu/7.xpu.ipynb>) 참고)
-
-```bash
-DEVICE=${DEVICE:-/dev/dri/renderD128}
-DEVICE_GRP=$(stat --format %g $DEVICE)
-docker run -it --rm \
-    --device $DEVICE \
-    --group-add $DEVICE_GRP \
-    -v /dev/dri/by-path:/dev/dri/by-path \
-    --ipc=host \
-    intel/pytorch:latest
-```
-
-컨테이너 안에서 노트북의 장치 설정(`DEVICE`)을 아래처럼 지정하면 Intel GPU(`xpu`)로 자동 가속됩니다.
-
-```python
-import torch
-
-if torch.cuda.is_available():
-    DEVICE = torch.device("cuda")
-elif hasattr(torch, "xpu") and torch.xpu.is_available():
-    DEVICE = torch.device("xpu")
-else:
-    DEVICE = torch.device("cpu")
-```
+> 각 단원 노트북의 `%pip install` 셀을 실행하면 필요한 패키지가 자동으로 설치됩니다. (Intel XPU Docker 환경은 [7.xpu.ipynb](<2.딥러닝%20활용/7.xpu/7.xpu.ipynb>) 참고)
