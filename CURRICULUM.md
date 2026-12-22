@@ -69,14 +69,18 @@
 | 14 | [3.Roboflow로 데이터셋 구축하기](3.딥러닝%20심화/3.Roboflow로%20데이터셋%20구축하기/3.Roboflow로%20데이터셋%20구축하기.ipynb) | Roboflow Universe 주소 구조(`워크스페이스/프로젝트`), `.env`(`python-dotenv`) API 키 관리, `roboflow` 다운로드 | **공개 데이터셋 받기**: 직접 라벨링하지 않고 Public Domain 데이터셋을 안전하게 내려받기 | 완료 |
 | 15 | [4.YOLO로 객체 탐지 맛보기](3.딥러닝%20심화/4.YOLO로%20객체%20탐지%20맛보기/4.YOLO로%20객체%20탐지%20맛보기.ipynb) | `ultralytics` YOLO CPU 추론, `data.yaml` · `labels/*.txt` 구조, 3줄 학습 코드, **ONNX(`nms=True`) 변환 & `onnxruntime` 예측** | **한 번 보고 다 찾기**: YOLO 추론부터 데이터셋 읽기, ONNX 경량 배포까지 한 번에 체험 | 완료 |
 | 16 | [5.여러 모델 조합해서 활용하기](3.딥러닝%20심화/5.여러%20모델%20조합해서%20활용하기/5.여러%20모델%20조합해서%20활용하기.ipynb) | `marquis03/cats-and-dogs`(`Apache 2.0`) `Softmax` 전이학습 → `YOLO` 사람 탐지 → `Pillow` `crop()` → 동물상 판별 | **두 모델 이어 붙이기**: 직접 전이학습한 2클래스 분류 모델로 잘라낸 인물이 강아지상·고양이상 중 어디에 가까운지 판별 | 완료 |
-| 17 | [6.Conv2d로 나만의 모델 만들기](3.딥러닝%20심화/6.Conv2d로%20나만의%20모델%20만들기/6.Conv2d로%20나만의%20모델%20만들기.ipynb) | `nn.Sequential`, `Conv2d → BatchNorm2d → ReLU`, `AdaptiveAvgPool2d((1, 1))`, `Flatten()` & `MNIST` 학습 | **실무형 CNN 조립하기**: 크기 하드코딩 없이 `AdaptiveAvgPool2d` + `BatchNorm2d` 로 모델 완성 | 완료 |
 
 ---
 
-## 부록 (선택 과정): Intel XPU (`intel/pytorch:latest` Docker 실습 환경)
+## 부록 (선택 과정)
 
+### 1) Intel XPU (`intel/pytorch:latest` Docker 실습 환경)
 - **대상**: Intel Arc / 내장 GPU(`xpu`)로 학습 속도를 높이고 싶거나, 패키지 충돌 없이 통일된 Docker 컨테이너 환경을 원하는 학습자
 - **내용**: 공식 [`intel/pytorch:latest`](https://hub.docker.com/r/intel/pytorch) Docker 컨테이너(`/dev/dri/renderD128` 장치 마운트)만으로 별도 XPU 설치 없이 Intel GPU 가속 실습 진행 ([7.xpu.ipynb](2.딥러닝%20활용/7.xpu/7.xpu.ipynb) · [README.md](README.md) 참고)
+
+### 2) `Conv2d` 로 나만의 모델 만들기 (가볍게 훑어보기)
+- **대상**: `timm` 으로 불러 쓰던 이미지 모델 안쪽이 어떻게 생겼는지 한 번 구경해 보고 싶은 학습자 *(모든 문법을 외울 필요 없는 체험용)*
+- **내용**: `nn.Sequential` 로 `Conv2d → BatchNorm2d → ReLU` (초·중·고 진학 비유) + `AdaptiveAvgPool2d((1, 1))` + `Flatten()` 을 조립해 `MNIST` 학습·예측 ([6.Conv2d로 나만의 모델 만들기.ipynb](3.딥러닝%20심화/6.Conv2d로%20나만의%20모델%20만들기/6.Conv2d로%20나만의%20모델%20만들기.ipynb) 참고)
 
 ---
 
