@@ -52,5 +52,6 @@
 | 14 | [3.Roboflow로 데이터셋 구축하기](<3.딥러닝%20심화/3.Roboflow로%20데이터셋%20구축하기/3.Roboflow로%20데이터셋%20구축하기.ipynb>)                                        | Roboflow Universe 링크 구조, `.env`(`python-dotenv`) + `roboflow` 데이터셋 다운로드                   | 완료 |
 | 15 | [4.YOLO로 객체 탐지 맛보기](<3.딥러닝%20심화/4.YOLO로%20객체%20탐지%20맛보기/4.YOLO로%20객체%20탐지%20맛보기.ipynb>)                                                   | `ultralytics` YOLO CPU 추론, `data.yaml`/`.txt` 라벨 읽기, ONNX(`nms=True`) · `onnxruntime` 예측 | 완료 |
 | 16 | [5.여러 모델 조합해서 활용하기](<3.딥러닝%20심화/5.여러%20모델%20조합해서%20활용하기/5.여러%20모델%20조합해서%20활용하기.ipynb>)                                       | `cats-and-dogs`(`Apache 2.0`) 전이학습 + YOLO 탐지 + `Pillow` `crop()` + `Softmax` 동물상 판별    | 완료 |
+| 17 | [6.Conv2d로 나만의 모델 만들기](<3.딥러닝%20심화/6.Conv2d로%20나만의%20모델%20만들기/6.Conv2d로%20나만의%20모델%20만들기.ipynb>) | `nn.Sequential` + `Conv2d` + `BatchNorm2d` + `ReLU` + `AdaptiveAvgPool2d` + `Flatten` & `MNIST` 학습 | 완료 |
 
 > 각 단원 노트북의 `%pip install` 셀을 실행하면 필요한 패키지가 자동으로 설치됩니다. (Intel XPU Docker 환경은 [7.xpu.ipynb](<2.딥러닝%20활용/7.xpu/7.xpu.ipynb>) 참고)
